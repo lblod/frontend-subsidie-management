@@ -22,7 +22,11 @@ module.exports = {
   env: {
     browser: true,
   },
-  rules: {},
+  rules: {
+    // Introduced by eslint-plugin-ember v12; existing code still relies on these patterns
+    'ember/no-runloop': 'off',
+    'ember/no-controller-access-in-routes': 'off',
+  },
   overrides: [
     // node files
     {
