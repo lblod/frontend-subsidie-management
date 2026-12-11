@@ -11,6 +11,16 @@ module.exports = function (defaults) {
     'ember-simple-auth': {
       useSessionSetupMethod: true,
     },
+    autoImport: {
+      webpack: {
+        resolve: {
+          fallback: {
+            // @frogcat/ttl2jsonld (via rdflib) only requires 'url' outside the browser
+            url: false,
+          },
+        },
+      },
+    },
   });
 
   return app.toTree();
