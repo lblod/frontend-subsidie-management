@@ -18,7 +18,7 @@
   </Group>
   <Group>
       <PowerSelect
-        style="width: 300px; text-wrap: nowrap;"
+        class="c-series-select"
         @onChange={{this.updateSelection}}
         @selected={{this.selected}}
         @options={{this.model.series}}
@@ -36,6 +36,8 @@
         @icon="settings"
         @iconAlignment="left"
       >
+        {{! AuDropdown renders its content inside an element with role="menu" }}
+        {{! template-lint-disable require-context-role }}
         <AuButton @skin="link" @icon="switch" role="menuitem" @disabled={{true}}>
           Voeg een reeks toe
         </AuButton>

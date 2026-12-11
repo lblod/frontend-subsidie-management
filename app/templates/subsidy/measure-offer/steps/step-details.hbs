@@ -1,5 +1,5 @@
 <div class="au-c-sidebar-container">
-  <AuBodyContainer @scroll={{true}} style="background-color: white; border-radius: 10px; border: 1px solid lightgray; padding: 20px; overflow: hidden;">
+  <AuBodyContainer @scroll={{true}} class="c-step-details">
     <div class="au-o-box" >
       <AuHeading class="au-u-margin-bottom" @skin="2" data-test-loket="subsidiebeheer-page-title">{{this.measureOfferModel.title}}</AuHeading>
 
@@ -80,7 +80,7 @@
               <AuHeading class="au-u-margin-top-small" @skin="3">Criterions</AuHeading>
               <div class="au-u-margin-top-small">
                 {{#each this.criteria as |criterion|}}
-                  <div style="font-weight: 500; background-color: white; border: 1px solid lightgray; border-radius: 10px; padding: 8px 15px; margin-bottom: 8px;">
+                  <div class="c-step-details__criterion">
                     {{remove-prefix criterion.name "Subsidiemaatregelaanbod:"}}
                   </div>
                 {{/each}}

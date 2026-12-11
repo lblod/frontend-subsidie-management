@@ -1,0 +1,53 @@
+// Styles for the subsidy measure-offer pages (previously inline styles)
+
+.au-c-pill.c-criterion-pill {
+  margin-bottom: 5px;
+}
+
+.ember-power-select-trigger.c-series-select {
+  width: 300px;
+  text-wrap: nowrap;
+}
+
+.au-c-body-container.c-measure-offer-steps {
+  overflow-y: scroll;
+  position: relative;
+  height: 100%;
+  padding: 35px 0;
+}
+
+.au-c-sidebar-container.c-measure-offer-steps__container {
+  position: sticky;
+  top: 0;
+  height: auto;
+}
+
+.c-measure-offer-steps__sidebar {
+  padding: 20px;
+  padding-top: 0;
+}
+
+.c-measure-offer-steps__nav {
+  padding: 10px;
+  padding-top: 0;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  background-color: white;
+}
+
+.au-c-body-container.c-step-details {
+  background-color: white;
+  border-radius: 10px;
+  border: 1px solid lightgray;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.c-step-details__criterion {
+  font-weight: 500;
+  background-color: white;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  padding: 8px 15px;
+  margin-bottom: 8px;
+}

@@ -13,7 +13,7 @@
   "scripts": {
     "build": "ember build --environment=production",
     "lint": "concurrently \"npm:lint:*(!fix)\" --names \"lint:\"",
-    "lint:css": "stylelint \"**/*.css\"",
+    "lint:css": "stylelint \"**/*.css\" --allow-empty-input",
     "lint:css:fix": "concurrently \"npm:lint:css -- --fix\"",
     "lint:fix": "concurrently \"npm:lint:*:fix\" --names \"fix:\"",
     "lint:hbs": "ember-template-lint .",
@@ -30,16 +30,24 @@
     "@embroider/util": "^1.12.0",
     "ember-cli-babel": "$ember-cli-babel",
     "ember-power-select": "$ember-power-select",
-    "moment": "^2.29.1"
+    "moment": "^2.29.1",
+    "ember-data-table": {
+      "ember-auto-import": "$ember-auto-import"
+    },
+    "ember-moment": {
+      "ember-auto-import": "$ember-auto-import"
+    }
   },
   "overridesNotes": {
-    "ember-power-select": "Some addons bring in v6, this can be removed once those support v7 as well"
+    "ember-power-select": "Some addons bring in v6, this can be removed once those support v7 as well",
+    "ember-data-table": "ember-data-table and ember-moment bundle ember-auto-import v1, which cannot parse with ember-cli-babel 8"
   },
   "devDependencies": {
     "@appuniversum/ember-appuniversum": "^2.18.0",
     "@babel/core": "^7.25.2",
     "@babel/eslint-parser": "^7.25.1",
     "@babel/plugin-proposal-decorators": "^7.24.7",
+    "@ember-data/request-utils": "~5.3.8",
     "@ember/optional-features": "^2.1.0",
     "@ember/string": "^4.0.0",
     "@ember/test-helpers": "^3.3.1",
@@ -80,7 +88,7 @@
     "ember-concurrency": "^2.2.0",
     "ember-data": "~5.3.8",
     "ember-fetch": "^8.1.2",
-    "ember-load-initializers": "^2.1.2",
+    "ember-load-initializers": "^3.0.1",
     "ember-modifier": "^4.2.0",
     "ember-moment": "^9.0.0",
     "ember-mu-transform-helpers": "^2.1.2",

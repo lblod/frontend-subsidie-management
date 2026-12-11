@@ -9,7 +9,7 @@ export default class SubsidyApplicationStepsController extends Controller {
   routeBack() {
     this.router.transitionTo(
       'subsidy.measure-offer',
-      this.model.subsidyMeasureOffer.id
+      this.model.subsidyMeasureOffer.id,
     );
   }
 }

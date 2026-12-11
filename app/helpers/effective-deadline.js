@@ -20,8 +20,8 @@ export function getEffectiveDeadline([consumption, flowStep]) {
       .hasMany('audience')
       .value()
       ?.some(
-        (audienceOrganization) => audienceOrganization.id === organizationId
-      )
+        (audienceOrganization) => audienceOrganization.id === organizationId,
+      ),
   );
   const extension = applicable.slice().sort((a, b) => b.created - a.created)[0];
 
