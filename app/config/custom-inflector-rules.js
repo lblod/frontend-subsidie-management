@@ -1,110 +1,96 @@
-import Inflector from 'ember-inflector';
+import { irregular, plural, singular } from '@ember-data/request-utils/string';
 
-const inflector = Inflector.inflector;
-
-inflector.plural(/$/, 'en');
-inflector.plural(/e$/, 'es');
-inflector.plural(/e([lnr])$/, 'e$1s');
-inflector.plural(/([aiuo])$/, '$1s');
-inflector.plural(/([^aiuoe])([aiuo])([a-z])$/, '$1$2$3$3en'); // TODO: this is a bit hack
-inflector.plural(/uis$/, 'uizen');
-inflector.plural(/ief$/, 'ieven');
-inflector.plural(/or$/, 'oren');
-inflector.plural(/ie$/, 'ies');
-inflector.plural(/eid$/, 'eden');
-inflector.plural(/aa([a-z])$/, 'a$1en');
-inflector.plural(/uu([a-z])$/, 'u$1en');
-inflector.plural(/oo([a-z])$/, 'o$1en');
-inflector.singular(/en$/, '');
-inflector.singular(/es$/, 'e');
-inflector.singular(/e([lnr])s$/, 'e$1');
-inflector.singular(/([aiuo])s$/, '$1');
-inflector.singular(/([^aiuoe])([aiuo])([a-z])\3en$/, '$1$2$3'); // TODO: this is a bit hack
-inflector.singular(/uizen$/, 'uis');
-inflector.singular(/ieven$/, 'ief');
-inflector.singular(/ies$/, 'ie');
-inflector.singular(/eden$/, 'eid');
-inflector.singular(/a([a-z])en$/, 'aa$1');
-inflector.singular(/u([a-z])en$/, 'uu$1');
-inflector.singular(/o([a-z])en$/, 'oo$1');
-inflector.singular(/([auio])s$/, '$1s');
-inflector.irregular(
-  'behandeling-van-agendapunt',
-  'behandelingen-van-agendapunten'
-);
-inflector.irregular('rechtsgrond-aanstelling', 'rechtsgronden-aanstelling');
-inflector.irregular('rechtsgrond-artikel', 'rechtsgronden-artikel');
-inflector.irregular('rechtsgrond-beeindiging', 'rechtsgronden-beeindiging');
-inflector.irregular('rechtsgrond-besluit', 'rechtsgronden-besluit');
-inflector.irregular('editor-document', 'editor-documents');
-inflector.irregular('editor-document-status', 'editor-document-statuses');
-inflector.irregular('export', 'exports');
-inflector.irregular('account', 'accounts');
-inflector.irregular('identificator', 'identificatoren');
-inflector.irregular('file', 'files');
-inflector.irregular('document-status', 'document-statuses');
-inflector.irregular('bbcdr-report', 'bbcdr-reports');
-inflector.irregular('validation', 'validations');
-inflector.irregular('validation-execution', 'validation-executions');
-inflector.irregular('validation-error', 'validation-errors');
-inflector.irregular('inzending-voor-toezicht', 'inzendingen-voor-toezicht');
-inflector.irregular(
+plural(/$/, 'en');
+plural(/e$/, 'es');
+plural(/e([lnr])$/, 'e$1s');
+plural(/([aiuo])$/, '$1s');
+plural(/([^aiuoe])([aiuo])([a-z])$/, '$1$2$3$3en'); // TODO: this is a bit hack
+plural(/uis$/, 'uizen');
+plural(/ief$/, 'ieven');
+plural(/or$/, 'oren');
+plural(/ie$/, 'ies');
+plural(/eid$/, 'eden');
+plural(/aa([a-z])$/, 'a$1en');
+plural(/uu([a-z])$/, 'u$1en');
+plural(/oo([a-z])$/, 'o$1en');
+singular(/en$/, '');
+singular(/es$/, 'e');
+singular(/e([lnr])s$/, 'e$1');
+singular(/([aiuo])s$/, '$1');
+singular(/([^aiuoe])([aiuo])([a-z])\3en$/, '$1$2$3'); // TODO: this is a bit hack
+singular(/uizen$/, 'uis');
+singular(/ieven$/, 'ief');
+singular(/ies$/, 'ie');
+singular(/eden$/, 'eid');
+singular(/a([a-z])en$/, 'aa$1');
+singular(/u([a-z])en$/, 'uu$1');
+singular(/o([a-z])en$/, 'oo$1');
+singular(/([auio])s$/, '$1s');
+irregular('behandeling-van-agendapunt', 'behandelingen-van-agendapunten');
+irregular('rechtsgrond-aanstelling', 'rechtsgronden-aanstelling');
+irregular('rechtsgrond-artikel', 'rechtsgronden-artikel');
+irregular('rechtsgrond-beeindiging', 'rechtsgronden-beeindiging');
+irregular('rechtsgrond-besluit', 'rechtsgronden-besluit');
+irregular('editor-document', 'editor-documents');
+irregular('editor-document-status', 'editor-document-statuses');
+irregular('export', 'exports');
+irregular('account', 'accounts');
+irregular('identificator', 'identificatoren');
+irregular('file', 'files');
+irregular('document-status', 'document-statuses');
+irregular('bbcdr-report', 'bbcdr-reports');
+irregular('validation', 'validations');
+irregular('validation-execution', 'validation-executions');
+irregular('validation-error', 'validation-errors');
+irregular('inzending-voor-toezicht', 'inzendingen-voor-toezicht');
+irregular(
   'toezicht-account-acceptance-status',
-  'toezicht-account-acceptance-statuses'
+  'toezicht-account-acceptance-statuses',
 );
-inflector.irregular('toezicht-fiscal-period', 'toezicht-fiscal-periods');
-inflector.irregular('form-solution', 'form-solutions');
-inflector.irregular('dynamic-subform', 'dynamic-subforms');
-inflector.irregular('form-input', 'form-inputs');
-inflector.irregular(
+irregular('toezicht-fiscal-period', 'toezicht-fiscal-periods');
+irregular('form-solution', 'form-solutions');
+irregular('dynamic-subform', 'dynamic-subforms');
+irregular('form-input', 'form-inputs');
+irregular(
   'inzending-voor-toezicht-form-version',
-  'inzending-voor-toezicht-form-versions'
+  'inzending-voor-toezicht-form-versions',
 );
-inflector.irregular('file-address', 'file-addresses');
-inflector.irregular('adres', 'adressen');
-inflector.irregular('employee-dataset', 'employee-datasets');
-inflector.irregular('employee-period-slice', 'employee-period-slices');
-inflector.irregular('employee-observation', 'employee-observations');
-inflector.irregular('employee-time-period', 'employee-time-periods');
-inflector.irregular('employee-unit-measure', 'employee-unit-measures');
-inflector.irregular('educational-level', 'educational-levels');
-inflector.irregular('working-time-category', 'working-time-categories');
-inflector.irregular('employee-legal-status', 'employee-legal-statuses');
-inflector.irregular('submission', 'submissions');
-inflector.irregular('remote-url', 'remote-urls');
-inflector.irregular('submission-document', 'submission-documents');
-inflector.irregular('form-data', 'form-data');
-inflector.irregular('concept', 'concepts');
-inflector.irregular('concept-scheme', 'concept-schemes');
-inflector.irregular('subsidy-application-form', 'subsidy-application-forms');
-inflector.irregular('bank-account', 'bank-accounts');
-inflector.irregular('time-block', 'time-blocks');
-inflector.irregular('application-form-entry', 'application-form-entries');
+irregular('file-address', 'file-addresses');
+irregular('adres', 'adressen');
+irregular('employee-dataset', 'employee-datasets');
+irregular('employee-period-slice', 'employee-period-slices');
+irregular('employee-observation', 'employee-observations');
+irregular('employee-time-period', 'employee-time-periods');
+irregular('employee-unit-measure', 'employee-unit-measures');
+irregular('educational-level', 'educational-levels');
+irregular('working-time-category', 'working-time-categories');
+irregular('employee-legal-status', 'employee-legal-statuses');
+irregular('submission', 'submissions');
+irregular('remote-url', 'remote-urls');
+irregular('submission-document', 'submission-documents');
+irregular('form-data', 'form-data');
+irregular('concept', 'concepts');
+irregular('concept-scheme', 'concept-schemes');
+irregular('subsidy-application-form', 'subsidy-application-forms');
+irregular('bank-account', 'bank-accounts');
+irregular('time-block', 'time-blocks');
+irregular('application-form-entry', 'application-form-entries');
 
 // New subsidy flow
-inflector.irregular('deadline-extension', 'deadline-extensions');
-inflector.irregular('participation', 'participations');
-inflector.irregular('period-of-time', 'periods-of-time');
-inflector.irregular(
-  'subsidy-measure-consumption',
-  'subsidy-measure-consumptions'
-);
-inflector.irregular(
-  'subsidy-application-flow-step',
-  'subsidy-application-flow-steps'
-);
-inflector.irregular(
+irregular('deadline-extension', 'deadline-extensions');
+irregular('participation', 'participations');
+irregular('period-of-time', 'periods-of-time');
+irregular('subsidy-measure-consumption', 'subsidy-measure-consumptions');
+irregular('subsidy-application-flow-step', 'subsidy-application-flow-steps');
+irregular(
   'subsidy-measure-consumption-status',
-  'subsidy-measure-consumption-statuses'
+  'subsidy-measure-consumption-statuses',
 );
 
-inflector.irregular(
-  'minister-position-function',
-  'minister-position-functions'
-);
+irregular('minister-position-function', 'minister-position-functions');
 
-inflector.irregular('minister-position', 'minister-positions');
+irregular('minister-position', 'minister-positions');
 
-inflector.irregular('nationality', 'nationalities');
+irregular('nationality', 'nationalities');
 
-inflector.irregular('criterion', 'criteria');
+irregular('criterion', 'criteria');
