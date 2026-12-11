@@ -38,7 +38,7 @@ export default class SubsidyMeasureOfferStepsStepDetailsRoute extends Route {
           'subsidy-procedural-step.period',
           'subsidy-procedural-step.deadline-extensions.audience',
         ].join(','),
-      }
+      },
     );
   }
 

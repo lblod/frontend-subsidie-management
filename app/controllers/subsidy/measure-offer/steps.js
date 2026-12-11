@@ -11,9 +11,8 @@ export default class SubsidyMeasureOfferStepsController extends Controller {
   @tracked lastStep = null;
 
   setup = restartableTask(async () => {
-    const steps = await this.model.activeApplicationFlow.get(
-      'sortedDefinedSteps'
-    );
+    const steps =
+      await this.model.activeApplicationFlow.get('sortedDefinedSteps');
 
     this.firstStep = steps[0];
     this.lastStep = steps[steps.length - 1];
@@ -27,7 +26,7 @@ export default class SubsidyMeasureOfferStepsController extends Controller {
   async transitionToDetails(step) {
     this.router.transitionTo(
       'subsidy.measure-offer.steps.step-details',
-      step.id
+      step.id,
     );
   }
 

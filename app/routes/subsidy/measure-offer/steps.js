@@ -17,7 +17,7 @@ export default class SubsidyMeasureOfferStepsRoute extends Route {
           'active-application-flow.defined-steps',
           'subsidy-measure-offer',
         ].join(','),
-      }
+      },
     );
     return series;
   }

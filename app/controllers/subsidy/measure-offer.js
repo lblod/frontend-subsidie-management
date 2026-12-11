@@ -32,7 +32,7 @@ export default class SubsidyMeasureOfferController extends Controller {
 
     this.selected = await this.store.peekRecord(
       'subsidy-measure-offer-series',
-      option.id
+      option.id,
     );
     this.startDate = await this.startDateSeries(this.selected);
     this.endDate = await this.endDateSeries(this.selected);
@@ -70,7 +70,7 @@ export default class SubsidyMeasureOfferController extends Controller {
             latestSerie = option;
           }
         }
-      })
+      }),
     );
 
     this.updateSelection(latestSerie);

@@ -61,22 +61,22 @@ export default class SubsidyMeasureOfferStepsStepDetailsController extends Contr
       undefined,
       RDF('type'),
       FORM('Form'),
-      FORM_GRAPH
+      FORM_GRAPH,
     );
 
     await this.retrieveForm(
       `/management-form-file?filename=${encodeURIComponent(
-        form.get('filename')
+        form.get('filename'),
       )}`,
       this.formStore,
-      this.graphs
+      this.graphs,
     );
 
     this.formNode = this.formStore.any(
       undefined,
       RDF('type'),
       FORM('Form'),
-      FORM_GRAPH
+      FORM_GRAPH,
     );
     this.sourceNode = new NamedNode(form.get('uri'));
   }
@@ -91,7 +91,7 @@ export default class SubsidyMeasureOfferStepsStepDetailsController extends Contr
         'error while retrieving the form at ',
         url,
         ' status code:',
-        response.status
+        response.status,
       );
       return;
     }
